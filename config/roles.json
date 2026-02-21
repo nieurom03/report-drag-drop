@@ -1,0 +1,24 @@
+{
+  "roles": {
+    "viewer": {
+      "canCreateReports": false,
+      "canEditReports": false,
+      "canExecuteReports": true,
+      "canViewReports": true
+    },
+    "developer": {
+      "canCreateReports": true,
+      "canEditReports": true,
+      "canExecuteReports": true,
+      "canViewReports": true
+    },
+    "admin": {
+      "canCreateReports": true,
+      "canEditReports": true,
+      "canExecuteReports": true,
+      "canViewReports": true,
+      "canManagePermissions": true,
+      "canManageUsers": true
+    }
+  }
+}

@@ -1,0 +1,102 @@
+.canvasContainer {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background-color: #fafafa;
+}
+
+.emptyState {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 0;
+  max-width: 600px;
+  padding: 20px;
+}
+
+.emptyIcon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  opacity: 0.3;
+}
+
+.emptyTitle {
+  font-size: 18px;
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.emptyText {
+  font-size: 16px;
+  color: #666;
+  opacity: 0.6;
+  max-width: 300px;
+}
+
+.instructions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+  text-align: left;
+}
+
+.instructionItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  pointer-events: auto;
+}
+
+.instructionIcon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.instructionText {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5;
+}
+
+.instructionText strong {
+  color: #2d7a4f;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.hint {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(45, 122, 79, 0.95);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+  pointer-events: none;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}

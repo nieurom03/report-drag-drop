@@ -1,46 +1,88 @@
-# Getting Started with Create React App
+# Database Report Builder
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A web-based application that enables users to visually create, configure, and execute database queries across multiple database systems.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Visual drag-and-drop query builder
+- Support for PostgreSQL, MySQL, Oracle, and MSSQL databases
+- Role-based access control (Viewer, Developer, Admin)
+- Column-level permissions
+- Report persistence and sharing
+- Modern React-based UI with green accent theme
 
-### `npm start`
+## Project Structure
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+```
+database-report-builder/
+├── backend/          # Express API server
+│   ├── src/         # TypeScript source files
+│   └── dist/        # Compiled JavaScript (generated)
+├── frontend/        # React application
+│   ├── src/         # React components and logic
+│   └── dist/        # Production build (generated)
+└── reports/         # Saved report JSON files (generated)
+```
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Prerequisites
 
-### `npm test`
+- Node.js 18+ and npm
+- One or more supported databases (PostgreSQL, MySQL, Oracle, or MSSQL)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Setup
 
-### `npm run build`
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+3. Configure environment variables:
+   ```bash
+   cp .env.example .env
+   # Edit .env with your database credentials
+   ```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+4. Start development servers:
+   ```bash
+   npm run dev
+   ```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+   This will start:
+   - Backend API server on http://localhost:5000
+   - Frontend dev server on http://localhost:3000
 
-### `npm run eject`
+## Development Scripts
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+- `npm run dev` - Start both frontend and backend in development mode
+- `npm run dev:backend` - Start only backend server
+- `npm run dev:frontend` - Start only frontend server
+- `npm run build` - Build both frontend and backend for production
+- `npm run test` - Run all tests
+- `npm run test:backend` - Run backend tests
+- `npm run test:frontend` - Run frontend tests
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Testing
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+The project uses Jest for unit testing and fast-check for property-based testing:
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```bash
+# Run all tests
+npm test
 
-## Learn More
+# Run tests in watch mode
+npm run test:watch --workspace=backend
+npm run test:watch --workspace=frontend
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Architecture
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- **Frontend**: React 18 with TypeScript, React Flow for canvas, Vite for bundling
+- **Backend**: Node.js with Express, TypeScript, multiple database drivers
+- **Testing**: Jest + fast-check for comprehensive test coverage
+- **Authentication**: JWT-based authentication
+- **Storage**: File system for report persistence
+
+## License
+
+MIT
